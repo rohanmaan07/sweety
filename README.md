@@ -9,8 +9,13 @@ a day and views daily and monthly reports.
 | --- | --- |
 | ![Readings page](docs/screenshots/readings.png) | ![Reports page](docs/screenshots/reports.png) |
 
-**[Watch the demo video](docs/demo.mp4)** (2 minutes, no sound). More screenshots are in
-[docs/screenshots](docs/screenshots).
+More screenshots are in [docs/screenshots](docs/screenshots).
+
+### Demo (2 minutes)
+
+![Demo of the app](docs/demo.gif)
+
+A sharper version you can pause: [docs/demo.mp4](docs/demo.mp4).
 
 ## Requirements
 
