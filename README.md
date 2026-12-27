@@ -9,7 +9,8 @@ a day and views daily and monthly reports.
 | --- | --- |
 | ![Readings page](docs/screenshots/readings.png) | ![Reports page](docs/screenshots/reports.png) |
 
-More in [docs/screenshots](docs/screenshots).
+**[Watch the demo video](docs/demo.mp4)** (2 minutes, no sound). More screenshots are in
+[docs/screenshots](docs/screenshots).
 
 ## Requirements
 
