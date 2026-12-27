@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+  --color-plum-950: #2a0a1e;
+  --color-plum-900: #451232;
+  --color-plum-800: #5c1b45;
+  --color-blush-50: #fff5f8;
+  --color-blush-100: #fde4ec;
+  --color-blush-200: #f9cddb;
+  --color-blush-300: #f4b5c9;
+  --color-blush-400: #e68fab;
+  --color-sun-200: #fde7ae;
+  --color-sun-300: #f9d47c;
+  --color-sun-400: #f7c552;
+  --color-sun-500: #d9a02e;
+  --color-lcd: #e6f0d5;
+  --color-leaf: #8fc46f;
+  --color-drop: #cf3558;
+}
+
+@layer base {
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sun-400); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-plum-950); }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .display { font-family: var(--font-display); line-height: 1.05; @apply font-extrabold tracking-tight; }
+  .num { font-family: var(--font-display); @apply font-extrabold leading-none tabular-nums; }
+
+  .card { border: 2px solid var(--edge, var(--color-blush-200)); box-shadow: 0 6px 0 var(--edge, var(--color-blush-200)); @apply min-w-0 rounded-3xl bg-white p-6; }
+  .card-sun { --edge: var(--color-sun-500); @apply bg-sun-400; }
+  .card-plain .stats div { @apply bg-blush-50; }
+  .card-blush { --edge: var(--color-blush-400); @apply bg-blush-300; }
+
+  .btn { box-shadow: 0 5px 0 var(--lip); transition: transform .08s, box-shadow .08s; @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lip); }
+  .btn-sun { --lip: var(--color-sun-500); @apply bg-sun-400 text-plum-950 hover:bg-sun-300; }
+  .btn-plum { --lip: var(--color-plum-950); @apply bg-plum-900 text-white hover:bg-plum-800; }
+  .btn-white { --lip: var(--color-blush-200); border: 2px solid var(--color-blush-200); @apply bg-white text-plum-900 hover:bg-blush-50; }
+  .icon-btn { @apply grid size-10 place-items-center rounded-xl hover:bg-white/10 disabled:opacity-30; }
+
+  .slotcard { border: 2px solid var(--edge, var(--color-blush-200)); box-shadow: 0 6px 0 var(--edge, var(--color-blush-200)); transition: transform .12s, box-shadow .12s; @apply flex h-full w-full flex-col rounded-3xl bg-white p-5 text-left text-plum-950; }
+  .slotcard:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--edge, var(--color-blush-200)); }
+  .slotcard:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--edge, var(--color-blush-200)); }
+  .is-next { --edge: var(--color-sun-500); @apply bg-sun-200; }
+
+  .badge { @apply grid size-11 shrink-0 place-items-center rounded-2xl; }
+  .screen { @apply mt-5 grid h-[5.5rem] place-items-center rounded-2xl; }
+  .lcd { border: 4px solid var(--color-plum-950); @apply rounded-2xl text-plum-950; }
+  .lcd:focus-within { outline: 3px solid var(--color-sun-400); outline-offset: 3px; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold; }
+  .tone-ok { @apply bg-lcd text-green-950; }
+  .tone-above { @apply bg-orange-100 text-orange-950; }
+  .tone-high { @apply bg-rose-200 text-rose-950; }
+  .tone-low { @apply bg-sky-100 text-sky-950; }
+
+  .cell { @apply flex h-12 w-full items-center gap-2 rounded-xl px-3 font-bold tabular-nums; }
+  .cell-empty { @apply border-2 border-dashed border-plum-900/25 text-plum-900/60 hover:border-plum-900 hover:text-plum-900; }
+
+  .heat { @apply aspect-square rounded-[5px] bg-plum-900/10; }
+  .heat-ok { @apply bg-leaf; }
+  .heat-above { @apply bg-orange-400; }
+  .heat-high { @apply bg-drop; }
+  .heat-low { @apply bg-sky-400; }
+  .heat-future { box-shadow: inset 0 0 0 1.5px var(--color-blush-200); @apply bg-transparent; }
+
+  .label { @apply mb-2 block font-bold; }
+  .field { @apply w-full rounded-2xl border-2 border-plum-900/25 bg-white px-4 py-3 placeholder:text-plum-900/35; }
+  .slot { @apply relative flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-blush-200 bg-white p-3 text-center text-sm font-bold has-[:checked]:border-plum-900 has-[:checked]:bg-plum-900 has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sun-400; }
+  .navtab { @apply flex-1 text-center rounded-xl px-4 py-2 font-semibold text-white/75 hover:text-white aria-[current=page]:bg-sun-400 aria-[current=page]:text-plum-950 sm:flex-none; }
+  .legend { @apply flex items-center gap-2 rounded-full border-2 border-blush-200 bg-white px-3 py-1.5 text-sm font-bold aria-[pressed=false]:opacity-40; }
+  .text-link { @apply font-bold underline decoration-2 underline-offset-4; }
+  .error { @apply mt-2 text-base font-bold text-rose-800; }
+  .stats { @apply mt-4 grid grid-cols-3 gap-2 text-center; }
+  .stats div { @apply rounded-2xl bg-white/60 py-2; }
+  .stats dt { @apply text-sm font-semibold; }
+  .stats dd { font-family: var(--font-display); @apply text-2xl font-extrabold tabular-nums; }
+}
+
+@keyframes bob { 50% { transform: translateY(-10px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.95); } }
+@keyframes sweep { from { stroke-dasharray: 0 100; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 4s ease-in-out infinite; }
+  dialog[open] { animation: pop .18s ease-out; }
+  .sweep { animation: sweep 1s ease-out both; }
+}
