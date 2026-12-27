@@ -15,7 +15,7 @@ More screenshots are in [docs/screenshots](docs/screenshots).
 
 ![Demo of the app](docs/demo.gif)
 
-A sharper version you can pause: [docs/demo.mp4](docs/demo.mp4).
+[Download the video](docs/demo.mp4?raw=true) for a sharper version you can pause.
 
 ## Requirements
 
